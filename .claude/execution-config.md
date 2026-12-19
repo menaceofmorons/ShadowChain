@@ -42,11 +42,12 @@ Every worktree builds in its own checkout, so a toolchain that keeps its build o
 | Go | none: the default `GOCACHE` is machine-wide; the check fails only if it points under OneDrive | `py -c "import subprocess,sys;p=subprocess.run(['go','env','GOCACHE'],capture_output=True,text=True).stdout.lower();sys.exit(1 if 'onedrive' in p else 0)"` | `go.mod` |
 
 ## Package Test Commands (package agents / test-runner)
+Each command builds or tests one project (`{project}`), never the whole solution. Before returning, a package runs the Health Checks test rows its changes touch (`dev-testing`).
+
 | Purpose | Command | Requires |
 | --- | --- | --- |
 | Build (frontend) | `npm run build --prefix web` | `web/package.json` |
 | Build (backend) | `go build ./...` | `go.mod` |
-| Unit tests (all) | `go test ./...` | `go.mod` |
 | Unit tests (filtered) | `go test ./internal/{package}/...` | `go.mod` |
 | Frontend tests | `npm run test --prefix web` | `web/package.json` |
 | Frontend timing tests | `npm run test:timing --prefix web` | `web/package.json` |
